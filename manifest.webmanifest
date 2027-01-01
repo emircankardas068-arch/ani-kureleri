@@ -1,0 +1,19 @@
+{
+  "name": "Anı Küreleri — Luma",
+  "short_name": "Anı Küreleri",
+  "description": "Her günün duygularını ve anılarını ışıldayan kürelere dönüştüren günlük uygulaması.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#07070c",
+  "theme_color": "#07070c",
+  "orientation": "portrait",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./orb-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
