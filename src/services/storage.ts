@@ -9,7 +9,7 @@ const ORBS_FALLBACK_KEY = 'ani_kureleri_orbs_fallback_v1';
 
 export const DEFAULT_SETTINGS: UserSettings = {
   name: 'Ruveyda',
-  partnerName: 'Ruveyda',
+  partnerName: 'rivriv <3 emoş',
   anniversaryDate: '2026-11-11',
   defaultLocation: 'İstanbul',
   geminiApiKey: '',
@@ -41,7 +41,11 @@ export function loadSettings(): UserSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return { ...DEFAULT_SETTINGS };
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    const parsed = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } as UserSettings;
+    if (!parsed.partnerName || parsed.partnerName === 'Ruveyda') {
+      parsed.partnerName = 'rivriv <3 emoş';
+    }
+    return parsed;
   } catch {
     return { ...DEFAULT_SETTINGS };
   }

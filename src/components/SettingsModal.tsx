@@ -34,7 +34,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClose,
 }) => {
   const [name, setName] = useState(settings.name);
-  const [partnerName, setPartnerName] = useState(settings.partnerName || 'Ruveyda');
+  const [partnerName, setPartnerName] = useState(settings.partnerName || 'rivriv <3 emoş');
   const [anniversaryDate, setAnniversaryDate] = useState(
     settings.anniversaryDate || '2026-11-11'
   );
@@ -52,7 +52,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     onSaveSettings({
       ...settings,
       name: name.trim() || 'Ruveyda',
-      partnerName: partnerName.trim() || 'Ruveyda',
+      partnerName: partnerName.trim() || 'rivriv <3 emoş',
       anniversaryDate: anniversaryDate || '2026-11-11',
       defaultLocation: location.trim() || 'İstanbul',
       geminiApiKey: apiKey.trim(),

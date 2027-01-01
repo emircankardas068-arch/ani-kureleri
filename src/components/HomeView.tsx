@@ -80,7 +80,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         sender: 'luma',
         text:
           selectedDate === todayKey
-            ? `Vrak! Bugünün boş küresini senin için hazırladım ${settings.partnerName || 'Ruveyda'}. Bugün neler hissettin, anlatmak ister misin?`
+            ? 'Vrak! Bugünün boş küresini senin için hazırladım. Bugün neler hissettin, anlatmak ister misin?'
             : `${formatLongDateTr(selectedDate)} gününden aklında kalanları Kurbik'le paylaşabilirsin.`,
         timestamp: Date.now() - 2000,
       },
@@ -192,8 +192,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </button>
 
         <div className="flex flex-col items-center">
-          <h1 className="font-serif-display text-[30px] leading-none tracking-wide text-white drop-shadow">
-            {settings.partnerName || 'Ruveyda'}
+          <h1 className="font-serif-display text-[28px] leading-none tracking-wide text-white drop-shadow">
+            {settings.partnerName || 'rivriv <3 emoş'}
           </h1>
           <button
             type="button"
