@@ -1,7 +1,7 @@
 {
-  "name": "Anı Küreleri — Luma",
-  "short_name": "Anı Küreleri",
-  "description": "Her günün duygularını ve anılarını ışıldayan kürelere dönüştüren günlük uygulaması.",
+  "name": "Ruveyda · Kurbik Anı Küreleri",
+  "short_name": "Ruveyda",
+  "description": "Ruveyda için özelleştirilmiş Kurbik anı küreleri, fotoğraflar ve çekirdek anılar günlüğü.",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#07070c",
