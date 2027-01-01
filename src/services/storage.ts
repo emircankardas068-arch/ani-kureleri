@@ -8,7 +8,9 @@ const SETTINGS_KEY = 'ani_kureleri_settings_v1';
 const ORBS_FALLBACK_KEY = 'ani_kureleri_orbs_fallback_v1';
 
 export const DEFAULT_SETTINGS: UserSettings = {
-  name: 'Senin Adın',
+  name: 'Ruveyda',
+  partnerName: 'Ruveyda',
+  anniversaryDate: '2026-11-11',
   defaultLocation: 'İstanbul',
   geminiApiKey: '',
   geminiModel: 'gemini-2.5-flash',

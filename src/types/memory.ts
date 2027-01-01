@@ -1,4 +1,7 @@
 export type EmotionId =
+  | 'asik'
+  | 'seninle_huzurlu'
+  | 'cok_ozledim'
   | 'nese'
   | 'sevgi'
   | 'huzur'
@@ -20,6 +23,7 @@ export interface EmotionDef {
   glow: string;
   whisper: string;
   keywords: string[];
+  romantic?: boolean;
 }
 
 export interface EmotionWeight {
@@ -44,6 +48,8 @@ export interface MemoryOrb {
   photos: string[]; // compressed data URLs or Supabase Storage public URLs (up to 5)
   chat: ChatMessage[];
   visibility?: OrbVisibility;
+  isCoreMemory?: boolean;
+  coreTitle?: string;
   createdAt: number;
   updatedAt: number;
   isDemo?: boolean;
@@ -51,6 +57,8 @@ export interface MemoryOrb {
 
 export interface UserSettings {
   name: string;
+  partnerName: string;
+  anniversaryDate: string; // YYYY-MM-DD
   avatarUrl?: string;
   defaultLocation: string;
   geminiApiKey: string;
@@ -93,6 +101,8 @@ export interface FriendOrbPost {
   note: string;
   location?: string | null;
   photoUrls: string[];
+  isCoreMemory?: boolean;
+  coreTitle?: string | null;
   reactions: OrbReactionItem[];
   createdAt: string;
   isMine?: boolean;

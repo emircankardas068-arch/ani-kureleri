@@ -11,6 +11,7 @@ interface MemoryOrbVisualProps {
   className?: string;
   fastMode?: boolean; // optimized for 365-day grid
   showConstellation?: boolean;
+  isCoreMemory?: boolean;
 }
 
 export const MemoryOrbVisual: React.FC<MemoryOrbVisualProps> = ({
@@ -22,6 +23,7 @@ export const MemoryOrbVisual: React.FC<MemoryOrbVisualProps> = ({
   className = '',
   fastMode = false,
   showConstellation = true,
+  isCoreMemory = false,
 }) => {
   const hasEmotions = emotions.length > 0;
   const sorted = [...emotions].sort((a, b) => b.percent - a.percent);
@@ -54,7 +56,9 @@ export const MemoryOrbVisual: React.FC<MemoryOrbVisualProps> = ({
           height: size,
           background: bg,
           boxShadow: hasEmotions
-            ? `0 0 ${Math.max(4, Math.round(size * 0.35))}px ${primary?.glow ?? 'rgba(255,255,255,0.15)'}, inset 0 1px 1px rgba(255,255,255,0.38)`
+            ? isCoreMemory
+              ? `0 0 ${Math.max(8, Math.round(size * 0.45))}px rgba(250, 204, 21, 0.8), 0 0 0 1.5px #fde047, inset 0 1px 1px rgba(255,255,255,0.5)`
+              : `0 0 ${Math.max(4, Math.round(size * 0.35))}px ${primary?.glow ?? 'rgba(255,255,255,0.15)'}, inset 0 1px 1px rgba(255,255,255,0.38)`
             : 'inset 0 0 0 1px rgba(255,255,255,0.09)',
         }}
         className={`relative rounded-full transition-transform duration-200 ${
@@ -214,12 +218,13 @@ export const MemoryOrbVisual: React.FC<MemoryOrbVisualProps> = ({
         />
       </div>
 
-      {/* Outer razor-thin crystal glass rim */}
+      {/* Outer razor-thin crystal glass rim (or radiant golden Core Memory ring) */}
       <div
         className="absolute inset-0 rounded-full pointer-events-none"
         style={{
-          boxShadow:
-            'inset 0 1.5px 2px rgba(255,255,255,0.42), inset 0 -2px 5px rgba(255,255,255,0.12), 0 0 0 1px rgba(255,255,255,0.16)',
+          boxShadow: isCoreMemory
+            ? 'inset 0 2px 4px rgba(254,240,138,0.8), inset 0 -2px 6px rgba(245,158,11,0.45), 0 0 0 2px rgba(253,224,71,0.85), 0 0 28px rgba(250,204,21,0.48)'
+            : 'inset 0 1.5px 2px rgba(255,255,255,0.42), inset 0 -2px 5px rgba(255,255,255,0.12), 0 0 0 1px rgba(255,255,255,0.16)',
         }}
       />
 

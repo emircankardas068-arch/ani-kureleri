@@ -1,10 +1,10 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Camera, Check, Edit2, Flame, Snowflake } from 'lucide-react';
+import { Camera, Check, Edit2, Flame, Heart, Snowflake } from 'lucide-react';
 import { MemoryOrb, UserSettings } from '../types/memory';
-import { computeStreak, getTodayKey } from '../utils/dates';
+import { computeStreak, getRelationshipStats, getTodayKey } from '../utils/dates';
 import { compressImageFile } from '../services/storage';
 import { OrbPhysicsPit } from './OrbPhysicsPit';
-import { LumaCat } from './LumaCat';
+import { KurbikFrog } from './LumaCat';
 
 interface ProfileViewProps {
   orbs: Record<string, MemoryOrb>;
@@ -32,6 +32,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const streak = useMemo(
     () => computeStreak(Object.keys(orbs), todayKey),
     [orbs, todayKey]
+  );
+  const relStats = useMemo(
+    () => getRelationshipStats(settings.anniversaryDate || '2026-11-11', todayKey),
+    [settings.anniversaryDate, todayKey]
   );
   const todaySaved = Boolean(orbs[todayKey]);
 
@@ -83,7 +87,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <LumaCat size={58} mood="happy" />
+              <KurbikFrog size={58} mood="happy" />
             )}
           </div>
           <span className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-white text-[#090910] flex items-center justify-center shadow-md group-hover:scale-105 transition">
@@ -126,22 +130,30 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           )}
         </div>
 
-        {/* Streak & Freeze Glass Cards (matches 00:02–00:04!) */}
-        <div className="mt-3.5 w-full grid grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-white/[0.06] border border-white/[0.1] backdrop-blur-xl py-3 px-4 flex flex-col items-center">
-            <div className="flex items-center gap-1.5 text-lg font-bold text-white">
-              <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
-              <span>{streak}</span>
+        {/* Relationship + Streak & Freeze Glass Cards */}
+        <div className="mt-3 w-full grid grid-cols-3 gap-2">
+          <div className="rounded-2xl bg-gradient-to-br from-rose-500/15 to-amber-500/10 border border-rose-300/25 backdrop-blur-xl py-2.5 px-2 flex flex-col items-center">
+            <div className="flex items-center gap-1 text-base font-bold text-white">
+              <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
+              <span>{relStats.daysTogether}</span>
             </div>
-            <span className="text-[11px] text-white/50 mt-0.5">Günlük Seri</span>
+            <span className="text-[10px] text-rose-100/75 mt-0.5">Günümüz</span>
           </div>
 
-          <div className="rounded-2xl bg-white/[0.06] border border-white/[0.1] backdrop-blur-xl py-3 px-4 flex flex-col items-center">
-            <div className="flex items-center gap-1.5 text-lg font-bold text-white">
-              <Snowflake className="w-4 h-4 text-sky-300" />
+          <div className="rounded-2xl bg-white/[0.06] border border-white/[0.1] backdrop-blur-xl py-2.5 px-2 flex flex-col items-center">
+            <div className="flex items-center gap-1 text-base font-bold text-white">
+              <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              <span>{streak}</span>
+            </div>
+            <span className="text-[10px] text-white/50 mt-0.5">Günlük Seri</span>
+          </div>
+
+          <div className="rounded-2xl bg-white/[0.06] border border-white/[0.1] backdrop-blur-xl py-2.5 px-2 flex flex-col items-center">
+            <div className="flex items-center gap-1 text-base font-bold text-white">
+              <Snowflake className="w-3.5 h-3.5 text-sky-300" />
               <span>{settings.freezes}</span>
             </div>
-            <span className="text-[11px] text-white/50 mt-0.5">Seri Koruma</span>
+            <span className="text-[10px] text-white/50 mt-0.5">Seri Koruma</span>
           </div>
         </div>
 

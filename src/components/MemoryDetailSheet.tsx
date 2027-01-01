@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Edit3, Lock, MapPin, Trash2, Users, X } from 'lucide-react';
+import { Edit3, Lock, MapPin, Star, Trash2, Users, X } from 'lucide-react';
 import { MemoryOrb } from '../types/memory';
 import { EMOTION_MAP, getDominantEmotion } from '../data/emotions';
 import { formatLongDateTr } from '../utils/dates';
@@ -78,8 +78,19 @@ export const MemoryDetailSheet: React.FC<MemoryDetailSheetProps> = ({
             )}
 
             <div className="relative z-10">
-              <MemoryOrbVisual emotions={orb.emotions} size={142} />
+              <MemoryOrbVisual
+                emotions={orb.emotions}
+                size={142}
+                isCoreMemory={orb.isCoreMemory}
+              />
             </div>
+
+            {orb.isCoreMemory && (
+              <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/45 text-xs font-semibold text-amber-200 shadow-[0_0_18px_rgba(250,204,21,0.3)]">
+                <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+                {orb.coreTitle || 'Altın Çekirdek Anı'}
+              </div>
+            )}
 
             <h2 className="mt-4 text-lg font-semibold text-white tracking-tight">
               {formatLongDateTr(orb.date)}

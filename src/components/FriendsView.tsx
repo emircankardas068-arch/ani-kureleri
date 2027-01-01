@@ -7,6 +7,7 @@ import {
   RefreshCw,
   Share2,
   Sparkles,
+  Star,
   UserCheck,
   UserPlus,
   Users,
@@ -478,9 +479,19 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                       emotions={post.emotions}
                       size={44}
                       fastMode
+                      isCoreMemory={post.isCoreMemory}
                     />
                   </div>
                 </div>
+
+                {post.isCoreMemory && (
+                  <div className="px-4 pb-2">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-[10.5px] font-semibold text-amber-200">
+                      <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
+                      {post.coreTitle || 'Altın Çekirdek Anı'}
+                    </span>
+                  </div>
+                )}
 
                 {/* Photos Grid / Carousel */}
                 {post.photoUrls.length > 0 && (

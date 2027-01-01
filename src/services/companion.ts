@@ -9,8 +9,20 @@ export interface CompanionReply {
 }
 
 const LOCAL_RESPONSES: Record<EmotionId, string[]> = {
+  asik: [
+    'Vrak! Kalbindeki bu pembe ışıltı buradan bile parlıyor. Bugünü kesinlikle altın bir çekirdek anı yapmalısın!',
+    'Çok tatlısınız ya! Bu aşk dolu enerji kürene harika yakışacak, hemen boyayalım mı?',
+  ],
+  seninle_huzurlu: [
+    'Yan yana olunca her şey güzelleşiyor değil mi? Vrak! Bu dinginliği zümrüt ve altınla kürene saklayalım.',
+    'İkinizin huzuru bütün günü aydınlatmış. İstersen bugünden bir fotoğraf da koyup ölümsüzleştirelim!',
+  ],
+  cok_ozledim: [
+    'Vrak... Özlem biraz buruk ama çok güzel bir his. Kürene yıldızlı gece mavisi çok yakışır, istersen ona bir fotoğraf da paylaş!',
+    'Uzakta olsanız bile aynı kürelerde buluşuyorsunuz. Özlemini bugünün rengine işleyelim mi?',
+  ],
   nese: [
-    'Bunu duymak beni çok mutlu etti! Bugünün sıcak sarı ışıltısı kürene harika yakışacak.',
+    'Vrak! Bunu duymak beni çok mutlu etti! Bugünün sıcak sarı ışıltısı kürene harika yakışacak.',
     'Ne güzel bir enerji! Bu anın tadını iyice çıkar, ister misin hemen bugünün küresini boyayalım?',
   ],
   sevgi: [
@@ -19,11 +31,11 @@ const LOCAL_RESPONSES: Record<EmotionId, string[]> = {
   ],
   huzur: [
     'Böyle sakin ve dingin günler ruhun en güzel ilacı. Şu anki huzurunu zümrüt yeşiliyle kürene saklayalım mı?',
-    'Ne kadar ferah bir his! Acele etmeden bu dinginliğin keyfini çıkar.',
+    'Ne kadar ferah bir his! Vrak, acele etmeden bu dinginliğin keyfini çıkar.',
   ],
   ozlem: [
     'Özlem biraz tatlı biraz buruk bir his... Aklına düşen o anıyı benimle paylaşmak istersen dinliyorum.',
-    'Bazı insanlar ve anlar uzaklaşsa da içimizde parlamaya devam ediyor. Bugüne derin bir mavi yakışır gibi.',
+    'Bazı anlar uzaklaşsa da içimizde parlamaya devam ediyor. Bugüne derin bir mavi yakışır gibi.',
   ],
   memnuniyet: [
     'Kendinle gurur duyabilirsin! Küçük ya da büyük adımlar, günün sonunda çok tatlı bir tatmin bırakıyor.',
@@ -34,7 +46,7 @@ const LOCAL_RESPONSES: Record<EmotionId, string[]> = {
     'Umut her zaman en berrak parıltıyı verir. Kürene ışıl ışıl bir turkuaz ekleyebiliriz.',
   ],
   heyecan: [
-    'Kalbinin hızlandığını hissedebiliyorum! Seni bu kadar heyecanlandıran detay neydi?',
+    'Vrak! Kalbinin hızlandığını hissedebiliyorum! Seni bu kadar heyecanlandıran detay neydi?',
     'Müthiş bir kıpırtı var bugün! Bu canlı enerjiyi mor-pembe bir küreye dönüştürelim mi?',
   ],
   minnet: [
@@ -42,7 +54,7 @@ const LOCAL_RESPONSES: Record<EmotionId, string[]> = {
     'Minnetle biten günler kalbi hep hafifletir. Paylaştığın için teşekkürler!',
   ],
   kaygi: [
-    'Zihnin bugün biraz fazla kalabalık gibi... İstersen önce birkaç derin nefes alalım, sonra tek tek bakalım.',
+    'Zihnin bugün biraz fazla kalabalık gibi... İstersen önce Kurbik ile birkaç derin nefes alalım, sonra tek tek bakalım.',
     'Bu baskıyı tek başına taşımak zorunda değilsin. Buraya yazdıkça yükün biraz hafifledi mi?',
   ],
   huzun: [
@@ -50,7 +62,7 @@ const LOCAL_RESPONSES: Record<EmotionId, string[]> = {
     'İçini döktüğün için teşekkür ederim. Kendine karşı bugün ekstra nazik ol olur mu?',
   ],
   yorgunluk: [
-    'Bugün epey yorulmuşsun gibi görünüyor. Su içmeyi ve biraz erken dinlenmeyi unutma olur mu?',
+    'Bugün epey yorulmuşsun gibi görünüyor. Su içmeyi ve biraz erken dinlenmeyi unutma olur mu? Vrak!',
     'Bazen hiçbir şey yapmadan sadece durmak gerekir. Bugünün küresini saklayıp dinlenmeye çekilelim mi?',
   ],
   ofke: [
@@ -60,10 +72,10 @@ const LOCAL_RESPONSES: Record<EmotionId, string[]> = {
 };
 
 const GENERIC_LOCAL_REPLIES = [
-  'Seni dinliyorum... Bugün aklında en çok hangi an kaldı?',
+  'Vrak! Seni dinliyorum... Bugün aklında en çok hangi an kaldı?',
   'Anlattıkların bana bugünün rengini fısıldıyor. İstersen birkaç duygu seçip küreni boyamaya geçelim.',
   'Harika bir paylaşım! Bugünü tek bir renge boyasan hangi tonu seçerdin?',
-  'Paylaştığın için teşekkürler. Su içmeyi ve biraz mola vermeyi unutma, olur mu?',
+  'Paylaştığın için teşekkürler. Su içmeyi ve gülümsemeyi unutma olur mu? Vrak!',
 ];
 
 export function detectEmotionsLocally(text: string): EmotionWeight[] {
@@ -74,7 +86,7 @@ export function detectEmotionsLocally(text: string): EmotionWeight[] {
     let score = 0;
     for (const kw of emo.keywords) {
       if (lower.includes(kw)) {
-        score += 25;
+        score += emo.romantic ? 32 : 25;
       }
     }
     if (score > 0) {
@@ -113,11 +125,11 @@ export async function askLumaCompanion(
       )}:generateContent?key=${encodeURIComponent(geminiApiKey.trim())}`;
 
       const emotionListStr = EMOTIONS.map((e) => `${e.id} (${e.label})`).join(', ');
-      const systemPrompt = `Sen Luma adında, Ters Yüz (Inside Out) anı küreleri uygulamasındaki sevimli, sıcak, empatik ve şiirsel bir kedi asistansın.
+      const systemPrompt = `Sen Kurbik adında (Kazandibi'nden sevimli neon yeşil kurbağa), Ruveyda için özelleştirilmiş Ters Yüz (Inside Out) anı küreleri uygulamasındaki sıcak, romantik, empatik ve bazen tatlıca "Vrak!" diyen kurbağa asistansın.
 Kullanıcıyla tamamen doğal, samimi Türkçe konuş. Kısa ve kalbe dokunan yanıtlar ver (1-3 cümle).
 Kullanıcının mesajlarından baskın 1-3 duyguyu şu listeden seç: ${emotionListStr}.
 MUTLAKA sadece şu JSON formatında yanıt ver:
-{"reply":"Türkçe sıcak yanıtın","emotions":[{"id":"huzur","percent":60},{"id":"sevgi","percent":40}]}`;
+{"reply":"Türkçe sıcak yanıtın","emotions":[{"id":"seninle_huzurlu","percent":60},{"id":"asik","percent":40}]}`;
 
       const recentHistory = history.slice(-6).map((m) => ({
         role: m.sender === 'user' ? 'user' : 'model',
@@ -161,17 +173,16 @@ MUTLAKA sadece şu JSON formatında yanıt ver:
       return {
         reply: typeof parsed.reply === 'string' && parsed.reply.trim()
           ? parsed.reply.trim()
-          : 'Paylaştığın için teşekkür ederim, bugünün renkleri çok özel görünüyor.',
+          : 'Vrak! Paylaştığın için teşekkür ederim, bugünün renkleri çok özel görünüyor.',
         suggestedEmotions:
           validEmotions.length > 0 ? normalizeWeights(validEmotions) : localDetected,
         source: 'gemini',
       };
     } catch (err) {
-      // Graceful fallback to local smart companion
       const fallback = buildLocalReply(userText, localDetected);
       return {
         ...fallback,
-        errorNotice: `Gemini bağlantısı kurulamadı (${err instanceof Error ? err.message : 'hata'}), yerel asistan yanıtladı.`,
+        errorNotice: `Gemini bağlantısı kurulamadı (${err instanceof Error ? err.message : 'hata'}), Kurbik yerel yanıtladı.`,
       };
     }
   }
@@ -195,9 +206,9 @@ function buildLocalReply(
   }
 
   const lower = userText.toLocaleLowerCase('tr-TR');
-  if (lower.includes('merhaba') || lower.includes('selam') || lower.includes('hey') || lower.includes('luma')) {
+  if (lower.includes('merhaba') || lower.includes('selam') || lower.includes('hey') || lower.includes('kurbik') || lower.includes('vrak')) {
     return {
-      reply: 'Selam! Seni görmek çok güzel. Bugün neler yaşadın, kalbinden neler geçti?',
+      reply: 'Vrak! Selam Ruveyda, seni görmek çok güzel. Bugün neler yaşadın, kalbinden neler geçti?',
       suggestedEmotions: [],
       source: 'local',
     };

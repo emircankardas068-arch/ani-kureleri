@@ -64,7 +64,7 @@ export function App() {
 
   const [creatorState, setCreatorState] = useState<{
     date: string;
-    prefill?: { emotions?: EmotionWeight[]; note?: string; chat?: ChatMessage[] };
+    prefill?: { emotions?: EmotionWeight[]; note?: string; chat?: ChatMessage[]; isCoreMemory?: boolean };
   } | null>(null);
   const [detailOrb, setDetailOrb] = useState<MemoryOrb | null>(null);
   const [breathingOpen, setBreathingOpen] = useState(false);
@@ -334,6 +334,12 @@ export function App() {
                   orbs={orbs}
                   onSelectOrb={setDetailOrb}
                   onPaintEmptyDate={(date) => setCreatorState({ date })}
+                  onAddCoreMemory={() =>
+                    setCreatorState({
+                      date: selectedDate,
+                      prefill: { isCoreMemory: true },
+                    })
+                  }
                 />
               )}
 

@@ -91,3 +91,66 @@ export function computeStreak(dateKeys: string[], todayKey: string): number {
   }
   return streak;
 }
+
+export interface RelationshipStats {
+  daysTogether: number;
+  monthsTogether: number;
+  extraDays: number;
+  daysUntilNextMonthiversary: number;
+  daysUntilNextAnniversary: number;
+  formattedStartShort: string;
+}
+
+export function getRelationshipStats(
+  startDateKey = '2026-11-11',
+  todayKey = getTodayKey()
+): RelationshipStats {
+  const start = parseDateKey(startDateKey);
+  const today = parseDateKey(todayKey);
+  const msPerDay = 86400000;
+  const diffDays = Math.floor((today.getTime() - start.getTime()) / msPerDay);
+  const daysTogether = Math.max(1, diffDays + 1);
+
+  // Full calendar months + extra days
+  let months =
+    (today.getFullYear() - start.getFullYear()) * 12 +
+    (today.getMonth() - start.getMonth());
+  let anchor = new Date(start.getFullYear(), start.getMonth() + months, start.getDate());
+  if (anchor > today) {
+    months = Math.max(0, months - 1);
+    anchor = new Date(start.getFullYear(), start.getMonth() + months, start.getDate());
+  }
+  const extraDays = Math.max(0, Math.floor((today.getTime() - anchor.getTime()) / msPerDay));
+
+  // Next monthiversary (same day of month)
+  let nextMonthiv = new Date(today.getFullYear(), today.getMonth(), start.getDate());
+  if (nextMonthiv <= today) {
+    nextMonthiv = new Date(today.getFullYear(), today.getMonth() + 1, start.getDate());
+  }
+  const daysUntilNextMonthiversary = Math.ceil(
+    (nextMonthiv.getTime() - today.getTime()) / msPerDay
+  );
+
+  // Next anniversary
+  let nextAnniv = new Date(today.getFullYear(), start.getMonth(), start.getDate());
+  if (nextAnniv <= today) {
+    nextAnniv = new Date(today.getFullYear() + 1, start.getMonth(), start.getDate());
+  }
+  const daysUntilNextAnniversary = Math.ceil(
+    (nextAnniv.getTime() - today.getTime()) / msPerDay
+  );
+
+  const formattedStartShort = `${String(start.getDate()).padStart(2, '0')}.${String(
+    start.getMonth() + 1
+  ).padStart(2, '0')}.${start.getFullYear()}`;
+
+  return {
+    daysTogether,
+    monthsTogether: months,
+    extraDays,
+    daysUntilNextMonthiversary,
+    daysUntilNextAnniversary,
+    formattedStartShort,
+  };
+}
+

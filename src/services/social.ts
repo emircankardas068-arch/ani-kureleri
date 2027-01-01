@@ -202,6 +202,8 @@ export async function syncOrbToCloud(orb: MemoryOrb): Promise<string[]> {
       location: orb.location ?? null,
       photo_urls: uploadedUrls.filter((u) => u.startsWith('http')),
       visibility: orb.visibility ?? 'private',
+      is_core_memory: Boolean(orb.isCoreMemory),
+      core_title: orb.coreTitle ?? null,
       updated_at: new Date().toISOString(),
     },
     { onConflict: 'user_id,date' }
@@ -228,7 +230,7 @@ export async function fetchOwnCloudOrbs(): Promise<MemoryOrb[]> {
 
   const { data } = await sb
     .from('memory_orbs')
-    .select('date, emotions, note, location, photo_urls, visibility, created_at, updated_at')
+    .select('date, emotions, note, location, photo_urls, visibility, is_core_memory, core_title, created_at, updated_at')
     .eq('user_id', user.id);
 
   if (!data) return [];
@@ -240,6 +242,8 @@ export async function fetchOwnCloudOrbs(): Promise<MemoryOrb[]> {
     photos: Array.isArray(row.photo_urls) ? row.photo_urls : [],
     chat: [],
     visibility: row.visibility === 'friends' ? 'friends' : 'private',
+    isCoreMemory: Boolean(row.is_core_memory),
+    coreTitle: row.core_title ?? undefined,
     createdAt: new Date(row.created_at).getTime(),
     updatedAt: new Date(row.updated_at).getTime(),
     isDemo: false,
@@ -378,7 +382,7 @@ export async function fetchFriendsFeed(): Promise<FriendOrbPost[]> {
   // RLS automatically limits this to own orbs + accepted friends' 'friends'-visibility orbs
   const { data: orbs } = await sb
     .from('memory_orbs')
-    .select('id, user_id, date, emotions, note, location, photo_urls, visibility, created_at')
+    .select('id, user_id, date, emotions, note, location, photo_urls, visibility, is_core_memory, core_title, created_at')
     .eq('visibility', 'friends')
     .order('date', { ascending: false })
     .order('created_at', { ascending: false })
@@ -427,6 +431,8 @@ export async function fetchFriendsFeed(): Promise<FriendOrbPost[]> {
       note: row.note ?? '',
       location: row.location ?? null,
       photoUrls: Array.isArray(row.photo_urls) ? row.photo_urls : [],
+      isCoreMemory: Boolean(row.is_core_memory),
+      coreTitle: row.core_title ?? null,
       reactions: summary,
       createdAt: row.created_at,
       isMine: row.user_id === user.id,

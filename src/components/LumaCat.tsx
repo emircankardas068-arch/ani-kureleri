@@ -1,13 +1,17 @@
 import React from 'react';
 
-interface LumaCatProps {
+interface KurbikFrogProps {
   variant?: 'face' | 'meditating';
   size?: number;
   mood?: 'happy' | 'peaceful' | 'listening';
   className?: string;
 }
 
-export const LumaCat: React.FC<LumaCatProps> = ({
+/**
+ * Kazandibi'ndeki Kurbik — neon zümrüt-limon yeşili, parlayan sarı gözlü,
+ * mor şortlu ve tatlı pembe yanaklı kurbağa maskot.
+ */
+export const KurbikFrog: React.FC<KurbikFrogProps> = ({
   variant = 'face',
   size = 56,
   mood = 'happy',
@@ -19,57 +23,66 @@ export const LumaCat: React.FC<LumaCatProps> = ({
         style={{ width: size, height: size }}
         className={`relative flex items-center justify-center animate-cat-float ${className}`}
       >
-        {/* Cosmic soft outer aura */}
+        {/* Kazandibi neon emerald + magenta-violet aura */}
         <div
           className="absolute inset-0 rounded-full blur-2xl opacity-75"
           style={{
             background:
-              'radial-gradient(circle, rgba(233,213,255,0.75) 0%, rgba(167,139,250,0.35) 48%, transparent 72%)',
+              'radial-gradient(circle, rgba(92,230,46,0.55) 0%, rgba(168,85,247,0.38) 52%, transparent 74%)',
           }}
         />
-        <svg viewBox="0 0 200 200" className="relative w-full h-full drop-shadow-[0_0_24px_rgba(233,213,255,0.8)]">
+        <svg
+          viewBox="0 0 200 200"
+          className="relative w-full h-full drop-shadow-[0_0_22px_rgba(92,230,46,0.55)]"
+        >
           <defs>
-            <radialGradient id="catGlowBody" cx="50%" cy="38%" r="60%">
-              <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="72%" stopColor="#f3e8ff" />
-              <stop offset="100%" stopColor="#d8b4fe" />
+            <radialGradient id="kurbikSkinMed" cx="45%" cy="32%" r="68%">
+              <stop offset="0%" stopColor="#bef264" />
+              <stop offset="52%" stopColor="#4ade26" />
+              <stop offset="100%" stopColor="#15803d" />
             </radialGradient>
+            <linearGradient id="kurbikShorts" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#c026d3" />
+              <stop offset="55%" stopColor="#9333ea" />
+              <stop offset="100%" stopColor="#581c87" />
+            </linearGradient>
           </defs>
-          {/* Floating tail */}
+
+          {/* Meditating body + iconic Kazandibi purple shorts */}
+          <ellipse cx="100" cy="128" rx="34" ry="26" fill="url(#kurbikSkinMed)" stroke="#09120b" strokeWidth="3.2" />
           <path
-            d="M138 142 C164 138, 174 114, 158 106 C148 101, 144 114, 152 119"
-            fill="none"
-            stroke="url(#catGlowBody)"
-            strokeWidth="10"
-            strokeLinecap="round"
-            opacity="0.9"
+            d="M68 128 Q100 136 132 128 L128 153 Q100 162 72 153 Z"
+            fill="url(#kurbikShorts)"
+            stroke="#09120b"
+            strokeWidth="3.2"
+            strokeLinejoin="round"
           />
-          {/* Meditating body */}
-          <ellipse cx="100" cy="134" rx="38" ry="30" fill="url(#catGlowBody)" />
-          {/* Crossed little legs */}
-          <ellipse cx="74" cy="154" rx="19" ry="10" fill="#f5ebff" transform="rotate(-10 74 154)" />
-          <ellipse cx="126" cy="154" rx="19" ry="10" fill="#f5ebff" transform="rotate(10 126 154)" />
-          {/* Paws resting peacefully */}
-          <circle cx="80" cy="136" r="8" fill="#ffffff" />
-          <circle cx="120" cy="136" r="8" fill="#ffffff" />
+          {/* Crossed frog legs */}
+          <ellipse cx="70" cy="153" rx="20" ry="10" fill="url(#kurbikSkinMed)" stroke="#09120b" strokeWidth="3" transform="rotate(-12 70 153)" />
+          <ellipse cx="130" cy="153" rx="20" ry="10" fill="url(#kurbikSkinMed)" stroke="#09120b" strokeWidth="3" transform="rotate(12 130 153)" />
+          {/* Resting frog hands */}
+          <circle cx="74" cy="133" r="8.5" fill="#86efac" stroke="#09120b" strokeWidth="2.8" />
+          <circle cx="126" cy="133" r="8.5" fill="#86efac" stroke="#09120b" strokeWidth="2.8" />
 
-          {/* Cat ears */}
-          <path d="M64 74 L56 36 L88 58 Z" fill="url(#catGlowBody)" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
-          <path d="M136 74 L144 36 L112 58 Z" fill="url(#catGlowBody)" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
-          <path d="M66 68 L62 47 L81 60 Z" fill="#fbcfe8" opacity="0.55" />
-          <path d="M134 68 L138 47 L119 60 Z" fill="#fbcfe8" opacity="0.55" />
+          {/* Wide Kazandibi frog eye bumps */}
+          <circle cx="72" cy="57" r="19" fill="url(#kurbikSkinMed)" stroke="#09120b" strokeWidth="3.4" />
+          <circle cx="128" cy="57" r="19" fill="url(#kurbikSkinMed)" stroke="#09120b" strokeWidth="3.4" />
 
-          {/* Fluffy head */}
-          <ellipse cx="100" cy="84" rx="44" ry="35" fill="url(#catGlowBody)" />
+          {/* Frog head */}
+          <ellipse cx="100" cy="83" rx="46" ry="30" fill="url(#kurbikSkinMed)" stroke="#09120b" strokeWidth="3.4" />
+          {/* Light belly/chin highlight */}
+          <ellipse cx="100" cy="95" rx="29" ry="13" fill="#d9f99d" opacity="0.48" />
 
-          {/* Closed peaceful eyes */}
-          <path d="M77 84 Q85 90 93 84" fill="none" stroke="#4c1d95" strokeWidth="3" strokeLinecap="round" />
-          <path d="M107 84 Q115 90 123 84" fill="none" stroke="#4c1d95" strokeWidth="3" strokeLinecap="round" />
-          {/* Rosy cheeks */}
-          <ellipse cx="71" cy="92" rx="6" ry="3.5" fill="#f472b6" opacity="0.4" />
-          <ellipse cx="129" cy="92" rx="6" ry="3.5" fill="#f472b6" opacity="0.4" />
-          {/* Tiny nose & serene smile */}
-          <path d="M97 92 Q100 96 103 92" fill="none" stroke="#5b21b6" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Closed peaceful eyelids on top bumps */}
+          <path d="M62 58 Q72 65 82 58" fill="none" stroke="#09120b" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M118 58 Q128 65 138 58" fill="none" stroke="#09120b" strokeWidth="3.2" strokeLinecap="round" />
+
+          {/* Neon pink Kazandibi rosy cheeks */}
+          <ellipse cx="67" cy="86" rx="7.5" ry="4" fill="#f472b6" opacity="0.65" />
+          <ellipse cx="133" cy="86" rx="7.5" ry="4" fill="#f472b6" opacity="0.65" />
+
+          {/* Serene wide frog smile */}
+          <path d="M84 91 Q100 101 116 91" fill="none" stroke="#09120b" strokeWidth="3" strokeLinecap="round" />
         </svg>
       </div>
     );
@@ -80,47 +93,76 @@ export const LumaCat: React.FC<LumaCatProps> = ({
       style={{ width: size, height: size }}
       className={`relative flex items-center justify-center shrink-0 ${className}`}
     >
+      {/* Signature Kazandibi neon green + pink/purple glow */}
       <div
-        className="absolute inset-0 rounded-full blur-md opacity-70"
+        className="absolute inset-0 rounded-full blur-md opacity-75"
         style={{
-          background: 'radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(196,181,253,0.3) 60%, transparent 80%)',
+          background:
+            'radial-gradient(circle, rgba(132,255,66,0.6) 0%, rgba(217,70,239,0.28) 62%, transparent 82%)',
         }}
       />
-      <svg viewBox="0 0 120 120" className="relative w-full h-full drop-shadow-[0_0_12px_rgba(255,255,255,0.75)]">
+      <svg
+        viewBox="0 0 120 120"
+        className="relative w-full h-full drop-shadow-[0_0_10px_rgba(92,230,46,0.6)]"
+      >
         <defs>
-          <radialGradient id="lumaHeadGrad" cx="48%" cy="38%" r="60%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="76%" stopColor="#f8f5ff" />
-            <stop offset="100%" stopColor="#e2d9f3" />
+          <radialGradient id="kurbikFaceGrad" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#d9f99d" />
+            <stop offset="48%" stopColor="#5ce62e" />
+            <stop offset="100%" stopColor="#15803d" />
           </radialGradient>
         </defs>
-        {/* Ears */}
-        <path d="M28 54 L22 18 L52 38 Z" fill="url(#lumaHeadGrad)" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M92 54 L98 18 L68 38 Z" fill="url(#lumaHeadGrad)" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M31 48 L28 28 L45 40 Z" fill="#fbcfe8" opacity="0.65" />
-        <path d="M89 48 L92 28 L75 40 Z" fill="#fbcfe8" opacity="0.65" />
-        {/* Round head */}
-        <ellipse cx="60" cy="67" rx="40" ry="33" fill="url(#lumaHeadGrad)" />
-        {/* Eyes */}
+
+        {/* Perky eye bumps inspired by Kazandibi logo frog */}
+        <circle cx="35" cy="40" r="17" fill="url(#kurbikFaceGrad)" stroke="#08120a" strokeWidth="3.2" />
+        <circle cx="85" cy="40" r="17" fill="url(#kurbikFaceGrad)" stroke="#08120a" strokeWidth="3.2" />
+
+        {/* Expressive wide frog head */}
+        <ellipse cx="60" cy="68" rx="44" ry="30" fill="url(#kurbikFaceGrad)" stroke="#08120a" strokeWidth="3.2" />
+
+        {/* Soft lime chin highlight */}
+        <ellipse cx="60" cy="79" rx="28" ry="12" fill="#ecfccb" opacity="0.45" />
+
+        {/* Eyes — glowing yellow Kazandibi frog eyes or peaceful curves */}
         {mood === 'peaceful' ? (
           <>
-            <path d="M39 65 Q45 70 51 65" fill="none" stroke="#1e1b4b" strokeWidth="3.2" strokeLinecap="round" />
-            <path d="M69 65 Q75 70 81 65" fill="none" stroke="#1e1b4b" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M26 41 Q35 47 44 41" fill="none" stroke="#08120a" strokeWidth="3" strokeLinecap="round" />
+            <path d="M76 41 Q85 47 94 41" fill="none" stroke="#08120a" strokeWidth="3" strokeLinecap="round" />
           </>
         ) : (
           <>
-            <circle cx="44" cy="64" r="5.4" fill="#181529" />
-            <circle cx="76" cy="64" r="5.4" fill="#181529" />
-            <circle cx="42.4" cy="62" r="2" fill="#ffffff" />
-            <circle cx="74.4" cy="62" r="2" fill="#ffffff" />
+            {/* Golden-yellow frog sclera just like Kazandibi logo */}
+            <circle cx="35" cy="40" r="10.5" fill="#fde047" stroke="#08120a" strokeWidth="2.4" />
+            <circle cx="85" cy="40" r="10.5" fill="#fde047" stroke="#08120a" strokeWidth="2.4" />
+            {/* Pupils */}
+            <circle cx="36" cy="40" r="5.2" fill="#0b1014" />
+            <circle cx="84" cy="40" r="5.2" fill="#0b1014" />
+            {/* Starlight catchlights */}
+            <circle cx="33.8" cy="37.6" r="2.1" fill="#ffffff" />
+            <circle cx="81.8" cy="37.6" r="2.1" fill="#ffffff" />
           </>
         )}
-        {/* Cheeks */}
-        <ellipse cx="33" cy="73" rx="5.5" ry="3" fill="#fb7185" opacity="0.4" />
-        <ellipse cx="87" cy="73" rx="5.5" ry="3" fill="#fb7185" opacity="0.4" />
-        {/* Cute little cat mouth */}
-        <path d="M54 73 Q57 77 60 73 Q63 77 66 73" fill="none" stroke="#312e81" strokeWidth="2.4" strokeLinecap="round" />
+
+        {/* Little frog nostrils */}
+        <circle cx="54" cy="64" r="1.6" fill="#08120a" opacity="0.7" />
+        <circle cx="66" cy="64" r="1.6" fill="#08120a" opacity="0.7" />
+
+        {/* Rosy neon pink cheeks */}
+        <ellipse cx="29" cy="72" rx="6.5" ry="3.8" fill="#f472b6" opacity="0.72" />
+        <ellipse cx="91" cy="72" rx="6.5" ry="3.8" fill="#f472b6" opacity="0.72" />
+
+        {/* Warm frog grin */}
+        <path
+          d={mood === 'listening' ? 'M47 76 Q60 82 73 76' : 'M43 74 Q60 86 77 74'}
+          fill="none"
+          stroke="#08120a"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
       </svg>
     </div>
   );
 };
+
+// Backwards-compatible alias
+export const LumaCat = KurbikFrog;

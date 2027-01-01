@@ -34,6 +34,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClose,
 }) => {
   const [name, setName] = useState(settings.name);
+  const [partnerName, setPartnerName] = useState(settings.partnerName || 'Ruveyda');
+  const [anniversaryDate, setAnniversaryDate] = useState(
+    settings.anniversaryDate || '2026-11-11'
+  );
   const [location, setLocation] = useState(settings.defaultLocation);
   const [apiKey, setApiKey] = useState(settings.geminiApiKey);
   const [model, setModel] = useState(settings.geminiModel || 'gemini-2.5-flash');
@@ -47,7 +51,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const handleSave = () => {
     onSaveSettings({
       ...settings,
-      name: name.trim() || 'Senin Adın',
+      name: name.trim() || 'Ruveyda',
+      partnerName: partnerName.trim() || 'Ruveyda',
+      anniversaryDate: anniversaryDate || '2026-11-11',
       defaultLocation: location.trim() || 'İstanbul',
       geminiApiKey: apiKey.trim(),
       geminiModel: model,
@@ -131,6 +137,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   className="mt-1 w-full rounded-2xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5 text-sm text-white outline-none focus:border-white/30"
                 />
               </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="block">
+                  <span className="text-xs text-white/65">Uygulama Başlığı</span>
+                  <input
+                    type="text"
+                    value={partnerName}
+                    onChange={(e) => setPartnerName(e.target.value)}
+                    className="mt-1 w-full rounded-2xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5 text-sm text-white outline-none focus:border-white/30"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-xs text-white/65">Başlangıç Tarihi</span>
+                  <input
+                    type="date"
+                    value={anniversaryDate}
+                    onChange={(e) => setAnniversaryDate(e.target.value)}
+                    className="mt-1 w-full rounded-2xl bg-white/[0.06] border border-white/10 px-3 py-2.5 text-xs text-white outline-none focus:border-white/30"
+                  />
+                </label>
+              </div>
               <label className="block">
                 <span className="text-xs text-white/65">Varsayılan Konum</span>
                 <input
@@ -149,7 +175,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-violet-300" />
                 <h3 className="text-sm font-semibold text-white">
-                  Luma AI Asistan (İsteğe Bağlı)
+                  Kurbik AI Asistan (İsteğe Bağlı)
                 </h3>
               </div>
               <span
